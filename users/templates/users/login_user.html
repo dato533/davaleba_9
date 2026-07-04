@@ -124,6 +124,23 @@ button:hover{
     animation:slide .3s ease;
 }
 
+.forgot-btn{
+    display:block;
+    width:100%;
+    margin-top:12px;
+    padding:12px;
+    border-radius:8px;
+    background:#f59e0b;
+    color:white;
+    text-align:center;
+    text-decoration:none;
+    font-size:16px;
+    transition:.3s;
+}
+
+.forgot-btn:hover{
+    background:#d97706;
+}
 @keyframes slide{
     from{
         opacity:0;
@@ -194,6 +211,10 @@ button:hover{
             </button>
 
         </form>
+
+        <a class="forgot-btn" href="{% url 'users:password_reset' %}">
+            Forgot Password?
+        </a>
 
         <a class="register-btn" href="{% url 'users:register_user' %}">
             Register

@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block title %}
+Home
+{% endblock %}
+
+
+{% block content %}
+
+
+<div class="card" style="text-align:center;">
+
+
+    <h1>
+        🎓 Course Management System
+    </h1>
+
+
+    <p>
+        Welcome to our learning platform
+    </p>
+
+
+    <br>
+
+
+    <a href="{% url 'users:login_user' %}" class="btn">
+        Login
+    </a>
+
+
+    <br><br>
+
+
+    <a href="{% url 'users:register_user' %}" class="btn btn-success">
+        Register
+    </a>
+
+
+    <br><br>
+
+
+    <a href="{% url 'users:password_reset' %}">
+        Forgot password?
+    </a>
+
+
+</div>
+
+
+{% endblock %}

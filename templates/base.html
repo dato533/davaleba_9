@@ -1,150 +1,192 @@
-```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{% block title %}Student Management{% endblock %}</title>
+    <title>
+        {% block title %}
+        Course Management System
+        {% endblock %}
+    </title>
 
     <style>
-
         *{
-            margin:0;
-            padding:0;
             box-sizing:border-box;
-            font-family:Arial, Helvetica, sans-serif;
         }
 
         body{
-            background:#f4f6f9;
+            margin:0;
+            font-family:Arial,sans-serif;
+            background:#eef2f7;
+            color:#1f2937;
         }
 
-        .navbar{
-            background:#2563eb;
-            color:white;
-            padding:15px 40px;
-
+        nav{
+            background:linear-gradient(135deg,#2563eb,#1e40af);
+            padding:16px 40px;
             display:flex;
             justify-content:space-between;
             align-items:center;
+            box-shadow:0 4px 15px rgba(0,0,0,.15);
         }
 
-        .logo{
+        nav a{
+            color:white;
+            text-decoration:none;
+            margin-left:18px;
+            font-weight:bold;
+        }
+
+        .brand{
             font-size:22px;
-            font-weight:bold;
         }
 
-        .nav-links{
-            display:flex;
-            gap:15px;
-            align-items:center;
-        }
-
-        .nav-links a{
+        .nav-user{
             color:white;
-            text-decoration:none;
+            margin-right:15px;
             font-weight:bold;
-            padding:8px 14px;
-            border-radius:6px;
-            transition:.3s;
-        }
-
-        .nav-links a:hover{
-            background:rgba(255,255,255,.15);
-        }
-
-        .user{
-            display:flex;
-            align-items:center;
-            gap:15px;
-        }
-
-        .logout{
-            background:#ef4444;
-            color:white;
-            text-decoration:none;
-            padding:10px 18px;
-            border-radius:8px;
-            font-weight:bold;
-        }
-
-        .logout:hover{
-            background:#dc2626;
         }
 
         .container{
+            width:90%;
             max-width:1100px;
-            margin:auto;
-            padding:40px;
+            margin:40px auto;
         }
 
-        .change-password{
-            background:#10b981;
+        .card{
+            background:white;
+            padding:28px;
+            border-radius:16px;
+            box-shadow:0 8px 25px rgba(0,0,0,.08);
+            margin-bottom:20px;
+        }
+
+        .btn,button{
+            display:inline-block;
+            background:#2563eb;
             color:white;
-            text-decoration:none;
             padding:10px 18px;
+            border:none;
             border-radius:8px;
+            text-decoration:none;
+            cursor:pointer;
             font-weight:bold;
-            transition:.3s;
         }
 
-.change-password:hover{
-    background:#059669;
-}
+        .btn:hover,button:hover{
+            background:#1d4ed8;
+        }
 
+        .btn-success{
+            background:#16a34a;
+        }
+
+        .btn-success:hover{
+            background:#15803d;
+        }
+
+        .btn-danger,.logout{
+            background:#dc2626;
+        }
+
+        .btn-danger:hover,.logout:hover{
+            background:#b91c1c;
+        }
+
+        .btn-warning{
+            background:#f59e0b;
+            color:white;
+        }
+
+        .btn-info{
+            background:#0891b2;
+        }
+
+        input,select,textarea{
+            width:100%;
+            padding:10px;
+            margin-top:6px;
+            margin-bottom:14px;
+            border:1px solid #cbd5e1;
+            border-radius:8px;
+        }
+
+        table{
+            width:100%;
+            border-collapse:collapse;
+            background:white;
+            border-radius:12px;
+            overflow:hidden;
+        }
+
+        th,td{
+            padding:12px;
+            border-bottom:1px solid #e5e7eb;
+            text-align:left;
+        }
+
+        th{
+            background:#2563eb;
+            color:white;
+        }
+
+        .message{
+            background:#dbeafe;
+            color:#1e3a8a;
+            padding:14px 18px;
+            border-radius:10px;
+            margin-bottom:20px;
+        }
     </style>
 </head>
+
 <body>
 
-<div class="navbar">
-
-    <div class="logo">
-        🎓 Student Management
+<nav>
+    <div>
+        <a href="{% url 'users:home' %}" class="brand">
+            🎓 Course System
+        </a>
     </div>
 
-    {% if request.user.is_authenticated %}
+    <div>
+        {% if user.is_authenticated %}
 
-    <div class="nav-links">
+            <span class="nav-user">
+                Hello, {{ user.username }}
+            </span>
 
-        <a href="{% url 'Django:student_list' %}">
-            Students
-        </a>
+            {% if user.role == "teacher" and user.is_teacher_approved %}
+                <a href="{% url 'Django:teacher_dashboard' %}">Dashboard</a>
+                <a href="{% url 'Django:course_list' %}">Courses</a>
+            {% elif user.role == "student" %}
+                <a href="{% url 'Django:student_dashboard' %}">Dashboard</a>
+                <a href="{% url 'Django:course_list' %}">Courses</a>
+            {% endif %}
 
-        <a href="{% url 'Django:add_student' %}">
-            Add Student
-        </a>
+            <a href="{% url 'users:change_password' %}">Change password</a>
 
-        <a href="{% url 'Django:add_student_model' %}">
-            Model Form
-        </a>
+            <a href="{% url 'users:logout_user' %}" class="logout">
+                Logout
+            </a>
 
-        <a href="{% url 'Django:course_list' %}">
-            Courses
-        </a>
+        {% else %}
 
+            <a href="{% url 'users:login_user' %}">Login</a>
+            <a href="{% url 'users:register_user' %}">Register</a>
+
+        {% endif %}
     </div>
-
-    <div class="user">
-
-        <span>
-            👤 {{ request.user.username }}
-        </span>
-        
-        <a class="change-password" href="{% url 'users:change_password' %}">
-            🔒 Change Password
-        </a>
-
-        <a class="logout" href="{% url 'users:logout_user' %}">
-            🚪 Logout
-        </a>
-
-    </div>
-
-    {% endif %}
-
-</div>
+</nav>
 
 <div class="container">
+
+    {% if messages %}
+        {% for message in messages %}
+            <div class="message">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endif %}
 
     {% block content %}
     {% endblock %}
@@ -153,4 +195,3 @@
 
 </body>
 </html>
-```

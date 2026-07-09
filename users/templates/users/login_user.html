@@ -1,236 +1,60 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Login</title>
+{% extends "base.html" %}
 
-<style>
 
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-    font-family:Arial, Helvetica, sans-serif;
-}
+{% block title %}
+Login
+{% endblock %}
 
-body{
-    background:#f4f6f9;
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    height:100vh;
-}
 
-.container{
-    width:420px;
-}
+{% block content %}
 
-.card{
-    background:white;
-    padding:35px;
-    border-radius:12px;
-    box-shadow:0 5px 15px rgba(0,0,0,.08);
-}
 
-h2{
-    text-align:center;
-    color:#333;
-    margin-bottom:30px;
-}
+<div class="card" style="max-width:500px;margin:auto;">
 
-.form-group{
-    margin-bottom:18px;
-}
 
-label{
-    display:block;
-    margin-bottom:6px;
-    color:#555;
-    font-weight:bold;
-}
+    <h1>
+        🔐 Login
+    </h1>
 
-input{
-    width:100%;
-    padding:12px;
-    border:1px solid #ccc;
-    border-radius:8px;
-    outline:none;
-    transition:.3s;
-}
 
-input:focus{
-    border-color:#2563eb;
-}
+    <form method="post">
 
-button{
-    width:100%;
-    padding:12px;
-    border:none;
-    border-radius:8px;
-    background:#2563eb;
-    color:white;
-    font-size:16px;
-    cursor:pointer;
-    transition:.3s;
-}
+        {% csrf_token %}
 
-button:hover{
-    background:#1d4ed8;
-}
 
-.register-btn{
-    display:block;
-    width:100%;
-    margin-top:12px;
-    padding:12px;
-    border-radius:8px;
-    background:#10b981;
-    color:white;
-    text-align:center;
-    text-decoration:none;
-    font-size:16px;
-    transition:.3s;
-}
+        {{ form.as_p }}
 
-.register-btn:hover{
-    background:#059669;
-}
 
-.errorlist{
-    list-style:none;
-    color:#dc2626;
-    margin-bottom:15px;
-    padding:0;
-    text-align:center;
-    font-weight:bold;
-}
+        <button type="submit">
+            Login
+        </button>
 
-.messages{
-    position:fixed;
-    top:20px;
-    right:20px;
-    z-index:9999;
-}
 
-.message{
-    background:#ef4444;
-    color:white;
-    padding:14px 18px;
-    border-radius:10px;
-    margin-bottom:10px;
-    min-width:260px;
-    box-shadow:0 5px 15px rgba(0,0,0,.2);
-    animation:slide .3s ease;
-}
+    </form>
 
-.forgot-btn{
-    display:block;
-    width:100%;
-    margin-top:12px;
-    padding:12px;
-    border-radius:8px;
-    background:#f59e0b;
-    color:white;
-    text-align:center;
-    text-decoration:none;
-    font-size:16px;
-    transition:.3s;
-}
 
-.forgot-btn:hover{
-    background:#d97706;
-}
-@keyframes slide{
-    from{
-        opacity:0;
-        transform:translateX(40px);
-    }
-    to{
-        opacity:1;
-        transform:translateX(0);
-    }
-}
+    <br>
 
-</style>
 
-</head>
+    <p>
+        Don't have an account?
+    </p>
 
-<body>
 
-{% if messages %}
-<div class="messages">
-    {% for message in messages %}
-        <div class="message">
-            {{ message }}
-        </div>
-    {% endfor %}
-</div>
-{% endif %}
+    <a href="{% url 'users:register_user' %}" class="btn btn-success">
+        Create account
+    </a>
 
-<div class="container">
 
-    <div class="card">
+    <br><br>
 
-        <h2>🔐 Login</h2>
 
-        {% if form.non_field_errors %}
-            <ul class="errorlist">
-                {% for error in form.non_field_errors %}
-                    <li>{{ error }}</li>
-                {% endfor %}
-            </ul>
-        {% endif %}
+    <a href="{% url 'users:password_reset' %}">
+        Forgot password?
+    </a>
 
-        <form method="POST">
-
-            {% csrf_token %}
-
-            <div class="form-group">
-                <label for="{{ form.username.id_for_label }}">
-                    Username
-                </label>
-
-                {{ form.username }}
-
-                {{ form.username.errors }}
-            </div>
-
-            <div class="form-group">
-                <label for="{{ form.password.id_for_label }}">
-                    Password
-                </label>
-
-                {{ form.password }}
-
-                {{ form.password.errors }}
-            </div>
-
-            <button type="submit">
-                Login
-            </button>
-
-        </form>
-
-        <a class="forgot-btn" href="{% url 'users:password_reset' %}">
-            Forgot Password?
-        </a>
-
-        <a class="register-btn" href="{% url 'users:register_user' %}">
-            Register
-        </a>
-
-    </div>
 
 </div>
 
-<script>
-setTimeout(function () {
-    document.querySelectorAll('.message').forEach(function (msg) {
-        msg.remove();
-    });
-}, 3000);
-</script>
 
-</body>
-</html>
+{% endblock %}

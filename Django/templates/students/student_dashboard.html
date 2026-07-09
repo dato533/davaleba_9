@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+
+{% block title %}
+Student dashboard
+{% endblock %}
+
+
+{% block content %}
+
+<div class="card">
+
+    <h1>
+        Student dashboard
+    </h1>
+
+    <a href="{% url 'Django:course_list' %}" class="btn">
+        View courses
+    </a>
+
+</div>
+
+
+<div class="card">
+
+    <h2>
+        My courses
+    </h2>
+
+    {% for course in courses %}
+
+    <div class="card">
+        <h3>
+            {{ course.title }}
+        </h3>
+
+        <p>
+            Teacher: {{ course.teacher.username }}
+        </p>
+
+        <p>
+            Hours: {{ course.hours }}
+        </p>
+
+        <p>
+            Start: {{ course.start_date }}
+        </p>
+    </div>
+
+    {% empty %}
+
+    <p>
+        You are not registered for any courses.
+    </p>
+
+    {% endfor %}
+
+</div>
+
+{% endblock %}

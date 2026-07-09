@@ -39,6 +39,7 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
     'Django',
     'users',
+    'django_celery_beat',
 ]
 
 MIDDLEWARE = [
@@ -135,6 +136,9 @@ DEFAULT_FROM_EMAIL = 'webmaster@example.com'
 from datetime import timedelta
 
 PASSWORD_RESET_TIMEOUT = 4000
+
+
+
 
 
 

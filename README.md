@@ -1,141 +1,218 @@
-# 🎓 Student Management System
+# 🎓 Course Management System
 
-A Django web application for managing students, courses, and user authentication.
-
----
-
-## Features
-
-### Authentication
-- User Registration
-- User Login
-- User Logout
-- Custom User Model (Email, First Name, Last Name, Birthdate, Phone Number, Bio)
-- Django Authentication
-
-### Students
-- View Students
-- Add Student using Django Form
-- Add Student using ModelForm
-
-### Courses
-- View Courses
-- Create Course
-- Edit Course
-- Delete Course
-- Delete Confirmation
-- Edit Confirmation
-
-### UI
-- Responsive design
-- Shared Base Template
-- Navigation Bar
-- Logout button on every page
-- Django Messages
-- Error handling
+A Django web application for managing online courses with students, teachers, authentication, email notifications and role based permissions.
 
 ---
 
-## Technologies
+## 🚀 Features
+
+### 👤 Authentication
+
+- User registration
+- Login
+- Logout
+- Change password
+- Password reset using email token
+- Custom User Model
+- Email notifications
+
+---
+
+## 👥 User Roles
+
+The system has two types of users:
+
+### 🎓 Student
+
+Students can:
+
+- Create account
+- Login
+- View available courses
+- Register for courses
+- Cancel course registration
+- View personal dashboard with registered courses
+- Receive email reminder before course starts
+
+---
+
+### 👨‍🏫 Teacher
+
+Teachers can:
+
+- Register as teacher
+- Wait for admin approval
+- Create courses after approval
+- Edit own courses
+- Delete own courses
+- View registered students for each course
+
+Teacher accounts are blocked until admin confirmation.
+
+---
+
+## 🛡 Admin Approval System
+
+When a teacher registers:
+
+1. Admin receives email notification
+2. Email contains approval link
+3. Admin can:
+   - Approve teacher
+   - Reject teacher
+
+Only approved teachers can access teacher features.
+
+---
+
+## 📚 Courses
+
+Course model includes:
+
+- Title
+- Teacher
+- Hours
+- Start date
+- Registered students
+
+Teachers manage courses.
+
+Students register/unregister themselves.
+
+---
+
+## 📧 Email Features
+
+Email system includes:
+
+- Welcome email after student registration
+- Teacher approval request email
+- Password reset email with secure token
+- Course reminder email before start date
+
+Development email backend:
+
+```python
+EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'
+```
+
+Emails are displayed in terminal.
+
+---
+
+## 🛠 Technologies
 
 - Python 3
-- Django
-- HTML5
-- CSS3
-- JavaScript
+- Django 4
+- SQLite3
+- Django Authentication
+- Custom User Model
+- Django Email System
+- HTML
+- CSS
 
 ---
 
-## Project Structure
+## 📂 Project Structure
 
 ```
-Django_Forms/
+Course Management System
+
+├── Django_Forms
+│   ├── settings.py
+│   ├── urls.py
 │
-├── Django/
-│   ├── templates/
-│   │   └── Django/
+├── Django
 │   ├── models.py
-│   ├── forms.py
 │   ├── views.py
-│   └── urls.py
+│   ├── forms.py
+│   ├── urls.py
+│   └── templates
 │
-├── users/
-│   ├── templates/
-│   │   └── users/
+├── users
 │   ├── models.py
-│   ├── forms.py
 │   ├── views.py
-│   └── urls.py
+│   ├── forms.py
+│   ├── urls.py
+│   └── templates
 │
-├── templates/
+├── templates
 │   └── base.html
 │
-├── db.sqlite3
 ├── manage.py
-└── README.md
+├── requirements.txt
+└── db.sqlite3
 ```
 
 ---
 
-## Installation
+## ⚙️ Installation
 
-Clone the repository
+Clone repository:
 
 ```bash
 git clone <repository-url>
 ```
 
-Go to project directory
+Open project:
 
 ```bash
-cd Django_Forms
+cd project-folder
 ```
 
-Create virtual environment
+Create virtual environment:
 
 ```bash
-python -m venv venv
+python -m venv env
 ```
 
-Activate virtual environment
+Activate environment:
 
-Windows
+Windows:
 
 ```bash
-venv\Scripts\activate
+env\Scripts\activate
 ```
 
-Linux / macOS
-
-```bash
-source venv/bin/activate
-```
-
-Install dependencies
+Install packages:
 
 ```bash
 pip install -r requirements.txt
 ```
 
-Apply migrations
+---
+
+## 🗄 Database Setup
+
+Create migrations:
+
+```bash
+python manage.py makemigrations
+```
+
+Apply migrations:
 
 ```bash
 python manage.py migrate
 ```
 
-Create superuser
+---
+
+## 👑 Create Admin
 
 ```bash
 python manage.py createsuperuser
 ```
 
-Run server
+---
+
+## ▶️ Run Project
 
 ```bash
 python manage.py runserver
 ```
 
-Open
+Open:
 
 ```
 http://127.0.0.1:8000/
@@ -143,29 +220,63 @@ http://127.0.0.1:8000/
 
 ---
 
-## Authentication
+## 🔑 Main URLs
 
-Users can
+Home:
 
-- Register
-- Login
-- Logout
+```
+/
+```
 
-After successful login the user is redirected to the Students page.
+Login:
+
+```
+/login_user/
+```
+
+Register:
+
+```
+/register_user/
+```
+
+Courses:
+
+```
+/courses/
+```
+
+Student dashboard:
+
+```
+/student/
+```
+
+Teacher dashboard:
+
+```
+/teacher/
+```
+
+Admin:
+
+```
+/admin/
+```
 
 ---
 
-## Screenshots
+## ✨ UI
 
-- Login Page
-- Register Page
-- Students List
-- Add Student
-- Courses CRUD
-- Edit Course
+- Custom HTML templates
+- Shared base template
+- Responsive cards
+- Styled buttons
+- Tables
+- Navigation menu
 
 ---
 
 ## Author
 
-Created by Dato Nikolaishvili
+Created by Davit Nikolaishvili
